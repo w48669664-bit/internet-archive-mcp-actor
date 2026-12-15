@@ -1,0 +1,229 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "mode",
+          "recordType",
+          "title",
+          "url",
+          "timestamp",
+          "statusCode",
+          "summary",
+          "archiveUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "mode": {
+            "label": "Mode",
+            "format": "text"
+          },
+          "recordType": {
+            "label": "Type",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "timestamp": {
+            "label": "Timestamp",
+            "format": "text"
+          },
+          "statusCode": {
+            "label": "HTTP Status",
+            "format": "number"
+          },
+          "summary": {
+            "label": "Summary",
+            "format": "text"
+          },
+          "archiveUrl": {
+            "label": "Archive Link",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "wayback_snapshots": {
+      "title": "Wayback Snapshots",
+      "transformation": {
+        "fields": [
+          "timestamp",
+          "isoDate",
+          "originalUrl",
+          "statusCode",
+          "mimeType",
+          "lengthBytes",
+          "digest",
+          "archiveUrl",
+          "rawArchiveUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "timestamp": {
+            "label": "Timestamp",
+            "format": "text"
+          },
+          "isoDate": {
+            "label": "Captured At (UTC)",
+            "format": "date"
+          },
+          "originalUrl": {
+            "label": "Original URL",
+            "format": "link"
+          },
+          "statusCode": {
+            "label": "Status",
+            "format": "number"
+          },
+          "mimeType": {
+            "label": "MIME Type",
+            "format": "text"
+          },
+          "lengthBytes": {
+            "label": "Size (Bytes)",
+            "format": "number"
+          },
+          "digest": {
+            "label": "SHA-1 Digest",
+            "format": "text"
+          },
+          "archiveUrl": {
+            "label": "Wayback Viewer",
+            "format": "link"
+          },
+          "rawArchiveUrl": {
+            "label": "Raw Capture (id_)",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "wayback_diff": {
+      "title": "Wayback Diff Analysis",
+      "transformation": {
+        "fields": [
+          "url",
+          "fromIsoDate",
+          "toIsoDate",
+          "changed",
+          "diffRatio",
+          "wordDelta",
+          "addedLineCount",
+          "removedLineCount",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "Target URL",
+            "format": "link"
+          },
+          "fromIsoDate": {
+            "label": "Before (UTC)",
+            "format": "date"
+          },
+          "toIsoDate": {
+            "label": "After (UTC)",
+            "format": "date"
+          },
+          "changed": {
+            "label": "Changed",
+            "format": "boolean"
+          },
+          "diffRatio": {
+            "label": "Diff Ratio",
+            "format": "number"
+          },
+          "wordDelta": {
+            "label": "Word Delta",
+            "format": "number"
+          },
+          "addedLineCount": {
+            "label": "Added Lines",
+            "format": "number"
+          },
+          "removedLineCount": {
+            "label": "Removed Lines",
+            "format": "number"
+          },
+          "summary": {
+            "label": "Change Summary",
+            "format": "text"
+          }
+        }
+      }
+    },
+    "archive_catalog": {
+      "title": "Archive.org Catalog",
+      "transformation": {
+        "fields": [
+          "identifier",
+          "title",
+          "mediatype",
+          "creator",
+          "year",
+          "downloads",
+          "language",
+          "detailUrl",
+          "downloadUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "identifier": {
+            "label": "Identifier",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "mediatype": {
+            "label": "Media Type",
+            "format": "text"
+          },
+          "creator": {
+            "label": "Creator",
+            "format": "text"
+          },
+          "year": {
+            "label": "Year",
+            "format": "number"
+          },
+          "downloads": {
+            "label": "Downloads",
+            "format": "number"
+          },
+          "language": {
+            "label": "Language",
+            "format": "text"
+          },
+          "detailUrl": {
+            "label": "Item Page",
+            "format": "link"
+          },
+          "downloadUrl": {
+            "label": "Download Directory",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

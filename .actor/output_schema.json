@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Internet Archive & Wayback Machine Intelligence Output",
+  "description": "Structured Wayback CDX snapshots, historical page text diffs, and Internet Archive catalog items.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Archive Intelligence Dataset",
+      "description": "All Wayback snapshot timelines, page diffs, or catalog records extracted during the run.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    }
+  }
+}

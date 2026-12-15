@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.w48669664-bit/internet-archive-mcp-actor",
+  "title": "Internet Archive & Wayback Machine Intelligence MCP",
+  "description": "Wayback Machine CDX timelines, historical webpage diffs, and Internet Archive catalog search.",
+  "version": "1.0.4",
+  "websiteUrl": "https://apify.com/tangible_flatfish/internet-archive-mcp-actor",
+  "repository": {
+    "url": "https://github.com/w48669664-bit/internet-archive-mcp-actor",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=tangible_flatfish/internet-archive-mcp-actor",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token as Bearer token (Bearer <APIFY_TOKEN>)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

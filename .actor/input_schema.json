@@ -1,0 +1,243 @@
+{
+  "title": "Internet Archive & Wayback Machine Intelligence Input",
+  "description": "Configure one of three research modes: (1) wayback_snapshots to list Wayback Machine CDX snapshots for any URL/domain, (2) wayback_diff_extract to compare two historical snapshots and extract structured text/heading changes, or (3) archive_catalog_search to search books, datasets, papers, software, and media on archive.org.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Operation Mode",
+      "type": "string",
+      "description": "Choose the intelligence workflow to run. 'wayback_snapshots' returns a structured Wayback Machine CDX snapshot timeline; 'wayback_diff_extract' compares two archived versions of a page and outputs clean text + structured diff metrics; 'archive_catalog_search' searches the Internet Archive Advanced Search catalog.",
+      "default": "wayback_snapshots",
+      "enum": [
+        "wayback_snapshots",
+        "wayback_diff_extract",
+        "archive_catalog_search"
+      ],
+      "enumTitles": [
+        "Wayback Machine Snapshots (CDX Timeline)",
+        "Wayback Machine Diff & Change Extract",
+        "Internet Archive Catalog Search"
+      ],
+      "editor": "select"
+    },
+    "url": {
+      "title": "Target URL or Domain",
+      "type": "string",
+      "description": "Target webpage URL or domain for 'wayback_snapshots' and 'wayback_diff_extract' modes (e.g., https://openai.com/pricing or stripe.com/pricing).",
+      "prefill": "https://openai.com/pricing",
+      "editor": "textfield",
+      "sectionCaption": "Wayback Machine Parameters",
+      "sectionDescription": "Used by 'wayback_snapshots' and 'wayback_diff_extract' modes."
+    },
+    "fromDate": {
+      "title": "From Date (YYYY, YYYYMM, YYYYMMDD, or YYYYMMDDhhmmss)",
+      "type": "string",
+      "description": "Optional start date/timestamp for Wayback CDX queries (also accepts YYYY-MM-DD). Example: 20240101.",
+      "prefill": "20240101",
+      "editor": "textfield"
+    },
+    "toDate": {
+      "title": "To Date (YYYY, YYYYMM, YYYYMMDD, or YYYYMMDDhhmmss)",
+      "type": "string",
+      "description": "Optional end date/timestamp for Wayback CDX queries (also accepts YYYY-MM-DD). Leave empty for up to the latest capture.",
+      "editor": "textfield"
+    },
+    "statusFilter": {
+      "title": "HTTP Status Filter",
+      "type": "string",
+      "description": "Filter Wayback captures by HTTP status code (default '200' for successful page captures). Leave empty to include all status codes.",
+      "default": "200",
+      "prefill": "200",
+      "editor": "textfield"
+    },
+    "collapse": {
+      "title": "Deduplication (Collapse)",
+      "type": "string",
+      "description": "Wayback CDX deduplication strategy. 'digest' keeps only unique content hashes (recommended for change monitoring); 'timestamp:8' keeps at most 1 capture per day; 'timestamp:6' keeps 1 per month.",
+      "default": "digest",
+      "enum": [
+        "digest",
+        "timestamp:8",
+        "timestamp:6",
+        "urlkey",
+        "none"
+      ],
+      "enumTitles": [
+        "Unique Content Hash (digest)",
+        "One Snapshot Per Day (timestamp:8)",
+        "One Snapshot Per Month (timestamp:6)",
+        "Unique URL Key (urlkey)",
+        "No Deduplication (none)"
+      ],
+      "editor": "select"
+    },
+    "matchType": {
+      "title": "URL Match Type",
+      "type": "string",
+      "description": "Controls how Wayback CDX matches the target URL: exact URL, URL prefix, entire host, or entire domain including subdomains.",
+      "default": "exact",
+      "enum": [
+        "exact",
+        "prefix",
+        "host",
+        "domain"
+      ],
+      "enumTitles": [
+        "Exact URL",
+        "URL Prefix",
+        "Entire Host",
+        "Entire Domain (incl. subdomains)"
+      ],
+      "editor": "select"
+    },
+    "limit": {
+      "title": "Maximum Results",
+      "type": "integer",
+      "description": "Maximum number of snapshot records (wayback_snapshots) or catalog items (archive_catalog_search) to return (1–500).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number"
+    },
+    "fromTimestamp": {
+      "title": "Baseline Snapshot Timestamp (Before)",
+      "type": "string",
+      "description": "Explicit 14-digit Wayback timestamp (YYYYMMDDhhmmss) for the earlier snapshot in 'wayback_diff_extract'. If omitted, automatically selects the earliest snapshot in the date range.",
+      "editor": "textfield",
+      "sectionCaption": "Wayback Diff & Change Detection",
+      "sectionDescription": "Used by 'wayback_diff_extract' mode to monitor pricing, policy, or landing page changes."
+    },
+    "toTimestamp": {
+      "title": "Comparison Snapshot Timestamp (After)",
+      "type": "string",
+      "description": "Explicit 14-digit Wayback timestamp (YYYYMMDDhhmmss) for the later snapshot in 'wayback_diff_extract'. If omitted, automatically selects the latest snapshot in the date range.",
+      "editor": "textfield"
+    },
+    "maxDiffLines": {
+      "title": "Max Added/Removed Diff Lines",
+      "type": "integer",
+      "description": "Maximum number of added lines and removed lines included in the diff output payload (keeps outputs compact for LLM/MCP context windows).",
+      "default": 120,
+      "minimum": 10,
+      "maximum": 1000,
+      "editor": "number"
+    },
+    "includeTextPreview": {
+      "title": "Include Clean Text Previews",
+      "type": "boolean",
+      "description": "Include cleaned readable text excerpts (up to 1,500 chars each) for both compared snapshots alongside the structured diff.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "query": {
+      "title": "Internet Archive Search Query",
+      "type": "string",
+      "description": "Search query for 'archive_catalog_search' mode (supports Internet Archive Lucene syntax, e.g., 'climate change dataset' or 'title:\"machine learning\"').",
+      "prefill": "artificial intelligence dataset",
+      "editor": "textfield",
+      "sectionCaption": "Internet Archive Catalog Search",
+      "sectionDescription": "Used by 'archive_catalog_search' mode to query archive.org/advancedsearch.php."
+    },
+    "mediatype": {
+      "title": "Media Type Filter",
+      "type": "string",
+      "description": "Restrict catalog search to a specific Internet Archive mediatype.",
+      "default": "all",
+      "enum": [
+        "all",
+        "texts",
+        "data",
+        "software",
+        "audio",
+        "movies",
+        "image",
+        "web"
+      ],
+      "enumTitles": [
+        "All Media Types",
+        "Texts & Books (texts)",
+        "Datasets (data)",
+        "Software (software)",
+        "Audio (audio)",
+        "Video & Movies (movies)",
+        "Images (image)",
+        "Web Archives (web)"
+      ],
+      "editor": "select"
+    },
+    "yearFrom": {
+      "title": "Publication Year From",
+      "type": "integer",
+      "description": "Optional start year filter for catalog items (e.g., 2020).",
+      "minimum": 1500,
+      "maximum": 2100,
+      "editor": "number"
+    },
+    "yearTo": {
+      "title": "Publication Year To",
+      "type": "integer",
+      "description": "Optional end year filter for catalog items (e.g., 2026).",
+      "minimum": 1500,
+      "maximum": 2100,
+      "editor": "number"
+    },
+    "language": {
+      "title": "Language Filter",
+      "type": "string",
+      "description": "Optional language filter (e.g., 'eng', 'English', 'fre', 'ger', 'jpn').",
+      "editor": "textfield"
+    },
+    "sort": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort field and direction for Internet Archive catalog results.",
+      "default": "downloads desc",
+      "enum": [
+        "downloads desc",
+        "publicdate desc",
+        "date desc",
+        "date asc",
+        "avg_rating desc",
+        "titleSorter asc"
+      ],
+      "enumTitles": [
+        "Most Downloaded",
+        "Newest Added to Archive",
+        "Publication Date (Newest First)",
+        "Publication Date (Oldest First)",
+        "Highest Rated",
+        "Title (A-Z)"
+      ],
+      "editor": "select"
+    },
+    "timeoutSeconds": {
+      "title": "HTTP Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout when communicating with Archive.org / Wayback Machine APIs.",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 120,
+      "editor": "number",
+      "sectionCaption": "Request & Reliability Settings",
+      "sectionDescription": "Polite retry and timeout controls for Archive.org public endpoints."
+    },
+    "maxRetries": {
+      "title": "Max Polite Retries",
+      "type": "integer",
+      "description": "Number of automatic retries with exponential backoff on HTTP 429 / 5xx or transient timeouts.",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 6,
+      "editor": "number"
+    },
+    "chargeEvents": {
+      "title": "Emit Pay-Per-Event Charges",
+      "type": "boolean",
+      "description": "Emit Apify Pay-Per-Event billing events when running on Apify Cloud with PPE enabled.",
+      "default": true,
+      "editor": "checkbox"
+    }
+  },
+  "required": ["mode"]
+}

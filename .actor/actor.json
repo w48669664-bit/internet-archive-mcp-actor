@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "internet-archive-mcp-actor",
+  "title": "Internet Archive & Wayback Machine Intelligence (MCP-Ready)",
+  "description": "Query Wayback Machine CDX snapshot timelines, diff historical web page changes over time, and search the Internet Archive catalog (books, datasets, software, papers, audio/video). Built natively for AI agents via Apify MCP, competitive intelligence, OSINT, and compliance monitoring.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
